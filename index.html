@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фермерский Ряд — маркетплейс фермерских продуктов</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Копируй сюда ВЕСЬ CSS из предыдущего ответа */
+        /* (он полностью подходит, ничего менять не нужно) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Навигация как у Ozon */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2b7a4b;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 32px;
+            display: flex;
+            align-items: center;
+            background: #f0f2f5;
+            border-radius: 24px;
+            padding: 8px 20px;
+            transition: all 0.2s;
+        }
+
+        .search-bar:focus-within {
+            background: white;
+            box-shadow: 0 0 0 2px #2b7a4b40;
+        }
+
+        .search-bar i {
+            color: #64748b;
+            margin-right: 12px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            color: #475569;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 13px;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .nav-icons a:hover {
+            color: #2b7a4b;
+        }
+
+        .nav-icons i {
+            font-size: 20px;
+        }
+
+        /* Категории */
+        .categories {
+            background: white;
+            padding: 12px 32px;
+            display: flex;
+            gap: 28px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .category-item {
+            color: #334155;
+            cursor: pointer;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .category-item:hover, .category-item.active {
+            color: #2b7a4b;
+            border-bottom-color: #2b7a4b;
+        }
+
+        /* Контейнер товаров — сетка как на Ozon */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        .market-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .market-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .add-button {
+            background: #2b7a4b;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid #2b7a4b;
+        }
+
+        .add-button:hover {
+            background: #1f5f38;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        /* Карточка товара в стиле Ozon */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #f1f5f9;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            height: 180px;
+            background: #f1f8e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #2b7a4b;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ffc107;
+            color: #1e293b;
+            padding: 4px 10px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-farmer {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #0f172a;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        .product-unit {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .btn-add-cart {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-add-cart:hover {
+            background: #2b7a4b;
+            border-color: #2b7a4b;
+            color: white;
+        }
+
+        /* Модальное окно (добавление / редактирование) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            width: 500px;
+            max-width: 90%;
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2b7a4b;
+            outline: none;
+        }
+
+        .submit-btn {
+            background: #2b7a4b;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1f5f38;
+        }
+
+        /* Пустое состояние */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 24px;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        footer {
+            background: white;
+            padding: 32px;
+            text-align: center;
+            color: #64748b;
+            margin-top: 48px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .search-bar {
+                order: 3;
+                margin: 0;
+                max-width: 100%;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка Ozon-style -->
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i>
+            <span>Фермерский ряд</span>
+        </div>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Ищите мёд, сыр, овощи, фермеров...">
+        </div>
+        <div class="nav-icons">
+            <a href="#"><i class="far fa-user"></i><span>Профиль</span></a>
+            <a href="#"><i class="far fa-heart"></i><span>Избранное</span></a>
+            <a href="#"><i class="fas fa-shopping-cart"></i><span>Корзина</span></a>
+        </div>
+    </div>
+
+    <!-- Категории -->
+    <div class="categories">
+        <span class="category-item active" data-category="all">Все товары</span>
+        <span class="category-item" data-category="Молочные продукты">🥛 Молочные</span>
+        <span class="category-item" data-category="Овощи и фрукты">🥕 Овощи/фрукты</span>
+        <span class="category-item" data-category="Мясо и птица">🍖 Мясо</span>
+        <span class="category-item" data-category="Мёд и варенье">🍯 Мёд</span>
+        <span class="category-item" data-category="Выпечка">🥖 Выпечка</span>
+        <span class="category-item" data-category="Напитки">🧃 Напитки</span>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="market-header">
+            <h1>Свежие фермерские продукты</h1>
+            <button class="add-button" id="openAddModalBtn">
+                <i class="fas fa-plus"></i> Добавить товар
+            </button>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div id="productGrid" class="product-grid">
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-pulse"></i>
+                <h3>Загрузка товаров...</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Добавить / Редактировать товар -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Добавить товар</h2>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Название товара</label>
+                    <input type="text" id="title" placeholder="Например: Сыр козий выдержанный" required>
+                </div>
+                <div class="form-group">
+                    <label>Фермер / Хозяйство</label>
+                    <input type="text" id="farmer" placeholder="Имя фермера или название" required>
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="Молочные продукты">Молочные продукты</option>
+                        <option value="Овощи и фрукты">Овощи и фрукты</option>
+                        <option value="Мясо и птица">Мясо и птица</option>
+                        <option value="Мёд и варенье">Мёд и варенье</option>
+                        <option value="Выпечка">Выпечка</option>
+                        <option value="Напитки">Напитки</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Цена (₽)</label>
+                    <input type="number" id="price" placeholder="350" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Единица измерения</label>
+                    <input type="text" id="unit" placeholder="кг / литр / шт / банка" value="кг" required>
+                </div>
+                <div class="form-group">
+                    <label>Эмодзи/иконка (например, 🧀)</label>
+                    <input type="text" id="icon" placeholder="🧀" maxlength="4">
+                </div>
+                <button type="submit" class="submit-btn" id="saveBtn">Сохранить товар</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>🌱 Фермерский ряд — свежие продукты прямо с хозяйств. 2025 · Firebase project: farm-market-faefd</p>
+    </footer>
+
+    <!-- Firebase SDK (модульный подход) -->
+    <script type="module">
+        // Импорт Firebase с твоими реальными данными
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            doc, 
+            onSnapshot,
+            query,
+            orderBy,
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        // Твоя конфигурация Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyA0J9zwfY6Rq4l1fyALXhr5rGlJjhe-Hfw",
+            authDomain: "farm-market-faefd.firebaseapp.com",
+            projectId: "farm-market-faefd",
+            storageBucket: "farm-market-faefd.firebasestorage.app",
+            messagingSenderId: "561522331467",
+            appId: "1:561522331467:web:ba37221f930f0b0ef922ce"
+        };
+
+        // Инициализация
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // ================ ВСЯ ЛОГИКА ПРИЛОЖЕНИЯ ================
+        
+        // DOM элементы
+        const productGrid = document.getElementById('productGrid');
+        const modal = document.getElementById('productModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const productForm = document.getElementById('productForm');
+        const productIdField = document.getElementById('productId');
+        const titleField = document.getElementById('title');
+        const farmerField = document.getElementById('farmer');
+        const categoryField = document.getElementById('category');
+        const priceField = document.getElementById('price');
+        const unitField = document.getElementById('unit');
+        const iconField = document.getElementById('icon');
+        const searchInput = document.getElementById('searchInput');
+        const categoryItems = document.querySelectorAll('.category-item');
+        const openAddModalBtn = document.getElementById('openAddModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        // Состояние приложения
+        let products = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // ========== ЗАГРУЗКА ТОВАРОВ В РЕАЛЬНОМ ВРЕМЕНИ ==========
+        const productsQuery = query(collection(db, "products"), orderBy("title", "asc"));
+        
+        onSnapshot(productsQuery, (snapshot) => {
+            products = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+            renderProducts();
+        }, (error) => {
+            console.error("Ошибка загрузки:", error);
+            productGrid.innerHTML = `<div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Ошибка подключения к Firebase</h3>
+                <p>Проверь правила Firestore: <br> 
+                rules_version = '2';<br>
+                service cloud.firestore {<br>
+                  match /databases/{database}/documents {<br>
+                    match /{document=**} {<br>
+                      allow read, write: if true;<br>
+                    }<br>
+                  }<br>
+                }</p>
+            </div>`;
+        });
+
+        // ========== ОТРИСОВКА ТОВАРОВ ==========
+        function renderProducts() {
+            let filtered = [...products];
+
+            // Фильтр по категории
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+
+            // Фильтр по поиску
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.title?.toLowerCase().includes(q) || 
+                    p.farmer?.toLowerCase().includes(q)
+                );
+            }
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = `<div class="empty-state">
+                    <i class="fas fa-store-alt"></i>
+                    <h3>Товаров пока нет</h3>
+                    <p>Добавьте первый фермерский продукт!</p>
+                </div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(product => {
+                const icon = product.icon || '🥕';
+                const badge = product.category ? `<span class="product-badge">${product.category}</span>` : '';
+                html += `
+                    <div class="product-card" data-id="${product.id}">
+                        <div class="product-image">
+                            ${badge}
+                            <span style="font-size: 56px;">${icon}</span>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-farmer">
+                                <i class="fas fa-user-circle"></i> ${product.farmer || 'Фермер'}
+                            </div>
+                            <div class="product-title">${product.title}</div>
+                            <div class="product-footer">
+                                <span class="product-price">${product.price} ₽<span class="product-unit">/${product.unit || 'кг'}</span></span>
+                                <button class="btn-add-cart" onclick="event.stopPropagation(); alert('Добавлено в корзину: ${product.title}')">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            productGrid.innerHTML = html;
+
+            // Добавляем слушатели на карточки
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.btn-add-cart')) return;
+                    const id = card.dataset.id;
+                    const product = products.find(p => p.id === id);
+                    if (product) openEditModal(product);
+                });
+            });
+        }
+
+        // ========== ДОБАВЛЕНИЕ/ОБНОВЛЕНИЕ ==========
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const id = productIdField.value;
+            const productData = {
+                title: titleField.value.trim(),
+                farmer: farmerField.value.trim(),
+                category: categoryField.value,
+                price: Number(priceField.value),
+                unit: unitField.value.trim(),
+                icon: iconField.value.trim() || '🥕',
+                updatedAt: serverTimestamp()
+            };
+
+            try {
+                if (id) {
+                    // Обновление
+                    await updateDoc(doc(db, "products", id), productData);
+                } else {
+                    // Добавление
+                    productData.createdAt = serverTimestamp();
+                    await addDoc(collection(db, "products"), productData);
+                }
+                closeModal();
+            } catch (error) {
+                alert('Ошибка сохранения: ' + error.message);
+            }
+        });
+
+        // ========== УДАЛЕНИЕ (правый клик) ==========
+        productGrid.addEventListener('contextmenu', (e) => {
+            const card = e.target.closest('.product-card');
+            if (!card) return;
+            e.preventDefault();
+            const id = card.dataset.id;
+            if (confirm('Удалить товар?')) {
+                deleteDoc(doc(db, "products", id)).catch(err => alert(err.message));
+            }
+        });
+
+        // ========== МОДАЛКА ==========
+        function openAddModal() {
+            modalTitle.textContent = 'Добавить товар';
+            productIdField.value = '';
+            productForm.reset();
+            iconField.value = '🥕';
+            modal.classList.add('active');
+        }
+
+        function openEditModal(product) {
+            modalTitle.textContent = 'Редактировать товар';
+            productIdField.value = product.id;
+            titleField.value = product.title || '';
+            farmerField.value = product.farmer || '';
+            categoryField.value = product.category || '';
+            priceField.value = product.price || '';
+            unitField.value = product.unit || 'кг';
+            iconField.value = product.icon || '🥕';
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            productForm.reset();
+        }
+
+        // Слушатели модалки
+        openAddModalBtn.addEventListener('click', openAddModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // ========== КАТЕГОРИИ ==========
+        categoryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                categoryItems.forEach(ci => ci.classList.remove('active'));
+                item.classList.add('active');
+                currentCategory = item.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // ========== ПОИСК ==========
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // ========== ДЕМО-ДОБАВЛЕНИЕ (однократное) ==========
+        window.addDemoProducts = async function() {
+            const snapshot = await getDocs(query(collection(db, "products"), limit(1)));
+            if (!snapshot.empty) {
+                alert('Товары уже есть в базе. Удали существующие, если хочешь загрузить демо.');
+                return;
+            }
+            
+            const demo = [
+                { title: "Сыр камамбер", farmer: "Сыроварня «Луговое»", category: "Молочные продукты", price: 890, unit: "шт", icon: "🧀" },
+                { title: "Мёд разнотравье", farmer: "Пасека «Борть»", category: "Мёд и варенье", price: 650, unit: "банка 300г", icon: "🍯" },
+                { title: "Яблоки сезонные", farmer: "Сад Ермолино", category: "Овощи и фрукты", price: 180, unit: "кг", icon: "🍎" },
+                { title: "Курица охлаждённая", farmer: "Птицеферма №1", category: "Мясо и птица", price: 430, unit: "кг", icon: "🐔" },
+                { title: "Хлеб заварной", farmer: "Пекарня Добрая", category: "Выпечка", price: 95, unit: "шт", icon: "🍞" },
+                { title: "Сок берёзовый", farmer: "Лесной хутор", category: "Напитки", price: 160, unit: "л", icon: "🧃" }
+            ];
+            
+            for (const item of demo) {
+                await addDoc(collection(db, "products"), {
+                    ...item,
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                });
+            }
+            console.log('Демо-товары добавлены!');
+        };
+
+        // Импортируем недостающие функции для демо
+        import { getDocs, query as queryWithLimit, limit } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+        
+        console.log('✅ Firebase подключен! Project:', firebaseConfig.projectId);
+    </script>
+</body>
+</html>
